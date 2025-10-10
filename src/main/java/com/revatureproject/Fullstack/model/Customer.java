@@ -26,7 +26,7 @@ public class Customer {
 	private long customerId;
 	
 	@Column(name ="customer_name", nullable=false)
-	private String CustomerName;
+	private String customerName;
 	
 	@Column(name ="email", nullable=false, unique =true)
 	private String email;

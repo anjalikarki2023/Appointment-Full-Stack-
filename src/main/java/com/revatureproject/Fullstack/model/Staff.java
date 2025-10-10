@@ -26,7 +26,7 @@ public class Staff {
 @Column(name ="staff_role", nullable=false)
 	private String staffRole;
 
-@Column(name ="avaiability", nullable=false)
+@Column(name ="availability", nullable=false)
 	private String availability;
 
 

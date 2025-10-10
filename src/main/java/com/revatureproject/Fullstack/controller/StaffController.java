@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import com.revatureproject.Fullstack.model.Staff;
 import com.revatureproject.Fullstack.repository.StaffRepository;
 
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/staff")
 public class StaffController {
@@ -80,5 +81,6 @@ public class StaffController {
         } else {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Staff not found");
         }
+        
     }
 }

@@ -17,6 +17,7 @@ import com.revatureproject.Fullstack.repository.AppointmentsRepository;
 import com.revatureproject.Fullstack.repository.CustomerRepository;
 import com.revatureproject.Fullstack.repository.StaffRepository;
 
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/appointments")
 public class AppointmentsController {

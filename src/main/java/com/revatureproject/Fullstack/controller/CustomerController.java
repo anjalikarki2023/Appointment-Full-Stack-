@@ -14,15 +14,15 @@ import org.springframework.web.bind.annotation.*;
 import com.revatureproject.Fullstack.model.Customer;
 import com.revatureproject.Fullstack.repository.CustomerRepository;
 
-
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/customers")
 public class CustomerController {
-	@Autowired
+	
 	
 	private static final Logger logger = LoggerFactory.getLogger(CustomerController.class);
 	
-	private CustomerRepository CustomerRepository;
+	
 	
 	/*
 	 * API - Application programming interface - communication between request and
@@ -111,6 +111,27 @@ public class CustomerController {
 		        return ResponseEntity.ok(saved);
 		    } else {
 		        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Customer not found");
-		    }
+		    }	   	     
 	  }
+	  @PostMapping("/login")
+	    public ResponseEntity<?> loginCustomer(@RequestBody Customer loginRequest) {
+	     
+
+	        Optional<Customer> customerOpt = customerRepository.findByEmail(loginRequest.getEmail());
+
+	        if (customerOpt.isPresent()) {
+	            Customer customer = customerOpt.get();
+	            if (customer.getPassword().equals(loginRequest.getPassword())) {
+
+	                return ResponseEntity.ok(customer);
+	            } else {
+	               
+	                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials");
+	            }
+	        } else {
+
+	            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Customer not found");
+	        }
+	    }
+	  
 }
